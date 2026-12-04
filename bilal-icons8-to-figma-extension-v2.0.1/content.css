@@ -1,0 +1,125 @@
+.bilal-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+}
+
+.bilal-copy--floating {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 2147483646;
+  margin: 0;
+  padding: 6px;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #e3e6ee;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.16);
+}
+
+.bilal-copy__btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #3b4fe0;
+  color: #ffffff;
+  font: 600 14px/1 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.bilal-copy__btn:hover {
+  background: #2f40c4;
+}
+
+.bilal-copy__btn:focus-visible {
+  outline: 2px solid #3b4fe0;
+  outline-offset: 2px;
+}
+
+.bilal-copy__btn[hidden] {
+  display: none;
+}
+
+.bilal-copy__btn[aria-busy='true'] {
+  cursor: progress;
+}
+
+.bilal-copy__btn--ghost {
+  background: #eef0fd;
+  color: #2f40c4;
+}
+
+.bilal-copy__btn--ghost:hover {
+  background: #e0e4fb;
+}
+
+.bilal-copy__btn--done,
+.bilal-copy__btn--done:hover {
+  background: #17803d;
+  color: #ffffff;
+}
+
+.bilal-spinner {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bilal-spin 700ms linear infinite;
+}
+
+@keyframes bilal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bilal-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 2147483647;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #1b1e27;
+  color: #ffffff;
+  font: 500 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.bilal-toast[data-tone='success'] {
+  background: #14532d;
+}
+
+.bilal-toast[data-tone='error'] {
+  background: #8f1d1d;
+}
+
+.bilal-toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bilal-spinner {
+    animation-duration: 2s;
+  }
+  .bilal-toast {
+    transition: none;
+  }
+}

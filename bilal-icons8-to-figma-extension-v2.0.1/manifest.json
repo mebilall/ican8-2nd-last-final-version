@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Bilal - Icons8 to Figma",
+  "short_name": "Bilal",
+  "version": "2.0.1",
+  "description": "Select icons on Icons8 (or paste their links) and copy them as editable SVG vectors, ready to paste straight into Figma.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Copy selected Icons8 icons for Figma",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "permissions": ["storage", "clipboardWrite", "offscreen"],
+  "host_permissions": ["https://icons8.com/*", "https://www.icons8.com/*", "https://img.icons8.com/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://icons8.com/*", "https://www.icons8.com/*"],
+      "js": ["page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://icons8.com/*", "https://www.icons8.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "copy-selected-svg": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Copy the selected Icons8 icons as SVG for Figma"
+    },
+    "copy-selected-links": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Copy links of the selected Icons8 icons"
+    }
+  }
+}
